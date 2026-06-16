@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Zacisze ★★★ Turawa — Nokturn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b120e;
+  --bg2:#101a14;
+  --ink:#e8e4d8;
+  --ink-dim:rgba(232,228,216,.55);
+  --gold:#c8a96a;
+  --gold-soft:rgba(200,169,106,.35);
+  --line:rgba(232,228,216,.14);
+  --serif:'Cormorant Garamond',serif;
+  --sans:'Inter',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--gold);color:#0b120e}
+
+/* ---------- grain ---------- */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E")}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+  padding:1.4rem 4vw;transition:.45s;}
+nav.scrolled{background:rgba(11,18,14,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:.9rem 4vw}
+.brand{font-family:var(--serif);font-size:1.5rem;letter-spacing:.14em;font-weight:500}
+.brand small{display:block;font-family:var(--sans);font-size:.55rem;letter-spacing:.5em;color:var(--gold);text-transform:uppercase;margin-top:.1rem}
+.nav-links{display:flex;gap:2.4rem;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
+.nav-links a{position:relative;opacity:.75;transition:.3s}
+.nav-links a:hover{opacity:1}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--gold);transition:.35s}
+.nav-links a:hover::after{width:100%}
+.nav-cta{border:1px solid var(--gold-soft);color:var(--gold);padding:.65rem 1.6rem;font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;transition:.35s}
+.nav-cta:hover{background:var(--gold);color:#0b120e}
+@media(max-width:900px){.nav-links{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100svh;min-height:640px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:-6%;background-size:cover;background-position:center;animation:kenburns 22s ease-in-out infinite alternate;filter:saturate(.82) brightness(.85)}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.09)}}
+.hero::before{content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(11,18,14,.55) 0%,rgba(11,18,14,.25) 38%,rgba(11,18,14,.45) 70%,var(--bg) 100%)}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 5vw;max-width:1100px}
+.hero-eyebrow{font-size:.7rem;letter-spacing:.55em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(3rem,8.5vw,7.5rem);line-height:1.04;letter-spacing:.01em}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{margin:2.2rem auto 0;max-width:520px;color:var(--ink-dim);font-size:.95rem}
+.hero-stars{margin-top:1.6rem;color:var(--gold);letter-spacing:.6em;font-size:.8rem}
+
+/* booking bar */
+.booking{position:absolute;left:50%;bottom:4.5rem;transform:translateX(-50%);z-index:3;
+  display:flex;align-items:stretch;gap:0;background:rgba(16,26,20,.62);backdrop-filter:blur(22px);
+  border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.booking .cell{padding:1.1rem 1.8rem;border-right:1px solid var(--line);min-width:160px;text-align:left}
+.booking label{display:block;font-size:.58rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem}
+.booking input,.booking select{background:transparent;border:none;outline:none;color:var(--ink);font-family:var(--sans);font-size:.92rem;font-weight:300;width:100%;color-scheme:dark}
+.booking button{border:none;background:var(--gold);color:#0b120e;font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;font-weight:600;padding:0 2.6rem;cursor:pointer;transition:.3s}
+.booking button:hover{background:#dfc28a}
+@media(max-width:900px){
+  .booking{position:relative;left:auto;bottom:auto;transform:none;flex-direction:column;width:min(420px,88vw);margin:3rem auto 0}
+  .booking .cell{border-right:none;border-bottom:1px solid var(--line)}
+  .booking button{padding:1.2rem}
+  .hero{height:auto;min-height:100svh;padding:8rem 0 5rem}
+}
+.scroll-hint{position:absolute;bottom:1.4rem;left:50%;transform:translateX(-50%);z-index:3;font-size:.6rem;letter-spacing:.4em;text-transform:uppercase;color:var(--ink-dim);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+/* ---------- shared section ---------- */
+section{padding:9rem 4vw;position:relative}
+.label{font-size:.65rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-bottom:1.6rem}
+h2{font-family:var(--serif);font-weight:300;font-size:clamp(2.2rem,4.6vw,4.2rem);line-height:1.1}
+h2 em{font-style:italic;color:var(--gold)}
+.reveal{opacity:0;transform:translateY(46px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+.reveal.vis{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}
+
+/* ---------- intro / o hotelu ---------- */
+.intro{display:grid;grid-template-columns:1.05fr .95fr;gap:6vw;align-items:center;max-width:1400px;margin:0 auto}
+.intro p{color:var(--ink-dim);max-width:46ch;margin-top:1.8rem}
+.intro .stat-row{display:flex;gap:3.4rem;margin-top:3.4rem;flex-wrap:wrap}
+.stat .num{font-family:var(--serif);font-size:2.8rem;color:var(--gold);line-height:1}
+.stat .cap{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-dim);margin-top:.5rem}
+.intro-img{position:relative}
+.intro-img .main{aspect-ratio:4/5;object-fit:cover;width:100%;filter:saturate(.85)}
+.intro-img .float{position:absolute;width:46%;aspect-ratio:1;object-fit:cover;left:-14%;bottom:-12%;border:6px solid var(--bg);filter:saturate(.85)}
+@media(max-width:900px){.intro{grid-template-columns:1fr}.intro-img .float{left:auto;right:-4%}}
+
+/* ---------- marquee ---------- */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.5rem 0;overflow:hidden;white-space:nowrap}
+.marquee-track{display:inline-block;animation:scrollx 38s linear infinite}
+.marquee span{font-family:var(--serif);font-size:1.5rem;font-style:italic;color:var(--ink-dim);margin:0 2.4rem}
+.marquee b{color:var(--gold);font-weight:400}
+@keyframes scrollx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- pokoje ---------- */
+.rooms-head{display:flex;justify-content:space-between;align-items:flex-end;max-width:1400px;margin:0 auto 4rem;gap:2rem;flex-wrap:wrap}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;max-width:1400px;margin:0 auto}
+.room{position:relative;overflow:hidden;aspect-ratio:3/4.1;cursor:pointer}
+.room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(.78);transition:1.1s cubic-bezier(.16,1,.3,1)}
+.room:hover img{transform:scale(1.06);filter:saturate(.95) brightness(.9)}
+.room .ov{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(11,18,14,.92));display:flex;flex-direction:column;justify-content:flex-end;padding:2.2rem}
+.room .tag{font-size:.58rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem}
+.room h3{font-family:var(--serif);font-weight:400;font-size:2rem;line-height:1.1}
+.room .meta{font-size:.78rem;color:var(--ink-dim);margin-top:.6rem;display:flex;gap:1.4rem}
+.room .go{margin-top:1.2rem;font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);opacity:0;transform:translateY(10px);transition:.5s}
+.room:hover .go{opacity:1;transform:none}
+@media(max-width:900px){.rooms{grid-template-columns:1fr}}
+
+/* ---------- wellness ---------- */
+.wellness{background:var(--bg2)}
+.well-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:6vw;max-width:1400px;margin:0 auto;align-items:start}
+.well-list{margin-top:3rem;border-top:1px solid var(--line)}
+.well-item{display:flex;justify-content:space-between;align-items:center;padding:1.5rem .4rem;border-bottom:1px solid var(--line);cursor:pointer;transition:.35s}
+.well-item:hover{padding-left:1.2rem;background:rgba(200,169,106,.04)}
+.well-item .n{font-family:var(--serif);font-size:1.45rem;font-weight:400}
+.well-item .i{font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--ink-dim)}
+.well-item .arrow{color:var(--gold);transition:.35s}
+.well-item:hover .arrow{transform:translateX(8px)}
+.well-photo{position:sticky;top:14vh}
+.well-photo img{width:100%;aspect-ratio:4/4.6;object-fit:cover;filter:saturate(.85);transition:opacity .5s}
+.well-photo .cap{font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-dim);margin-top:1rem}
+@media(max-width:900px){.well-grid{grid-template-columns:1fr}.well-photo{position:relative;top:0;order:-1}}
+
+/* ---------- quote ---------- */
+.quote{text-align:center;padding:11rem 6vw;position:relative;overflow:hidden}
+.quote-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.3) saturate(.7)}
+.quote blockquote{position:relative;z-index:1;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(1.7rem,3.6vw,3.1rem);line-height:1.35;max-width:880px;margin:0 auto}
+.quote .who{position:relative;z-index:1;margin-top:2.4rem;font-size:.62rem;letter-spacing:.45em;text-transform:uppercase;color:var(--gold)}
+
+/* ---------- galeria ---------- */
+.gal-wrap{overflow:hidden;padding:0}
+.gal-head{padding:9rem 4vw 3.5rem;max-width:1400px;margin:0 auto}
+.gal-track{display:flex;gap:2px;will-change:transform}
+.gal-track img{height:62vh;min-height:380px;width:auto;object-fit:cover;flex:none;filter:saturate(.85) brightness(.88)}
+.gal-note{padding:2rem 4vw 0;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-dim);text-align:center}
+
+/* ---------- opinie ---------- */
+.reviews{background:var(--bg2)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;max-width:1300px;margin:4rem auto 0}
+.rev{border:1px solid var(--line);padding:2.6rem;position:relative;transition:.4s}
+.rev:hover{border-color:var(--gold-soft);transform:translateY(-6px)}
+.rev .q{font-family:var(--serif);font-size:1.25rem;font-style:italic;line-height:1.5}
+.rev .a{margin-top:2rem;font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:var(--ink-dim)}
+.rev .src{color:var(--gold)}
+.scores{display:flex;gap:3.5rem;justify-content:center;margin-top:4.5rem;flex-wrap:wrap}
+.score{text-align:center}
+.score .v{font-family:var(--serif);font-size:2.4rem;color:var(--gold)}
+.score .s{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-dim);margin-top:.3rem}
+@media(max-width:900px){.rev-grid{grid-template-columns:1fr}}
+
+/* ---------- konferencje + vouchery ---------- */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:2px;max-width:1400px;margin:0 auto;padding:0}
+.duo-card{position:relative;min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;padding:3rem;overflow:hidden}
+.duo-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.45) saturate(.75);transition:1s}
+.duo-card:hover img{transform:scale(1.05)}
+.duo-card>*{position:relative;z-index:1}
+.duo-card p{color:var(--ink-dim);max-width:42ch;margin-top:1rem;font-size:.9rem}
+.btn-ghost{display:inline-block;margin-top:1.8rem;border:1px solid var(--gold-soft);color:var(--gold);padding:.85rem 2rem;font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;transition:.35s;align-self:flex-start}
+.btn-ghost:hover{background:var(--gold);color:#0b120e}
+@media(max-width:900px){.duo{grid-template-columns:1fr}}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:6rem 4vw 3rem}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;max-width:1400px;margin:0 auto}
+.foot-grid h4{font-size:.62rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:1.4rem;font-weight:500}
+.foot-grid a,.foot-grid p{display:block;font-size:.85rem;color:var(--ink-dim);margin-bottom:.7rem;transition:.3s}
+.foot-grid a:hover{color:var(--ink)}
+.foot-brand{font-family:var(--serif);font-size:2rem;letter-spacing:.1em}
+.foot-bottom{max-width:1400px;margin:4rem auto 0;padding-top:2rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:.7rem;color:var(--ink-dim);flex-wrap:wrap;gap:1rem}
+@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="brand">ZACISZE<small>Turawa · Hotel ★★★</small></div>
+  <div class="nav-links">
+    <a href="#o-hotelu">O hotelu</a><a href="#pokoje">Pokoje</a><a href="#wellness">Wellness</a>
+    <a href="#galeria">Galeria</a><a href="#konferencje">Konferencje</a><a href="#kontakt">Kontakt</a>
+  </div>
+  <a class="nav-cta" href="#rezerwacja">Rezerwuj</a>
+</nav>
+
+<header class="hero" id="rezerwacja">
+  <div class="hero-bg" style="background-image:url('https://thumbs.hotelsystems.pl/zaciszeturawa2/_thumb/1920x0x80/banery/Fotograf/080.jpg')"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow reveal vis">Jezioro Turawskie · 150 m od plaży</p>
+    <h1 class="reveal vis">Noc zapada,<br>las <em>oddycha</em></h1>
+    <p class="hero-sub reveal vis d1">Kameralny hotel wśród sosen nad Jeziorem Turawskim. Sauna, grota solna, jezioro o zmierzchu — i cisza, której nie znajdziesz nigdzie indziej.</p>
+    <p class="hero-stars reveal vis d2">★ ★ ★</p>
+    <div class="booking reveal vis d3">
+      <div class="cell"><label>Przyjazd</label><input type="date" value="2026-07-03"></div>
+      <div class="cell"><label>Wyjazd</label><input type="date" value="2026-07-05"></div>
+      <div class="cell"><label>Goście</label>
+        <select><option>2 osoby</option><option>1 osoba</option><option>3 osoby</option><option>4 osoby</option><option>5+ osób</option></select>
+      </div>
+      <button onclick="alert('Tu otworzy się booking engine')">Sprawdź</button>
+    </div>
+  </div>
+  <div class="scroll-hint">przewiń</div>
+</header>
+
+<section class="intro" id="o-hotelu">
+  <div>
+    <p class="label reveal">O hotelu</p>
+    <h2 class="reveal d1">Miejsce, w którym<br>czas <em>zwalnia</em></h2>
+    <p class="reveal d2">Od 2011 roku gościmy tych, którzy szukają prawdziwego wytchnienia. Sosnowy las za oknem, plaża Jeziora Turawskiego 150 metrów od recepcji, basen w ogrodzie i strefa wellness — wszystko w rytmie, który wyznacza natura, nie zegarek.</p>
+    <p class="reveal d2" style="color:var(--ink-dim);max-width:46ch;margin-top:1rem">Rezerwując bezpośrednio, masz gwarancję najniższej ceny — śniadanie i wstęp do strefy SPA w cenie każdego noclegu.</p>
+    <div class="stat-row">
+      <div class="stat reveal d1"><div class="num">150<span style="font-size:1.2rem"> m</span></div><div class="cap">do plaży</div></div>
+      <div class="stat reveal d2"><div class="num">75</div><div class="cap">miejsc noclegowych</div></div>
+      <div class="stat reveal d3"><div class="num">29</div><div class="cap">pokoi i apartamentów</div></div>
+      <div class="stat reveal d4"><div class="num">2011</div><div class="cap">gościmy od</div></div>
+    </div>
+  </div>
+  <div class="intro-img reveal d2">
+    <img class="main" src="https://thumbs.hotelsystems.pl/zaciszeturawa2/_thumb/1920x0x80/banery/Natura/001.jpg" alt="Jezioro Turawskie">
+    <img class="float" src="https://thumbs.hotelsystems.pl/zaciszeturawa2/_thumb/1920x0x80/banery/Fotograf/095_copy_1.jpg" alt="Hotel Zacisze">
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Sauna fińska <b>·</b></span><span>Grota solna <b>·</b></span><span>Jacuzzi <b>·</b></span><span>Cold plunge <b>·</b></span><span>Basen zewnętrzny <b>·</b></span><span>Kuchnia regionalna <b>·</b></span><span>Hamaki wśród sosen <b>·</b></span><span>Żeglowanie <b>·</b></span>
+    <span>Sauna fińska <b>·</b></span><span>Grota solna <b>·</b></span><span>Jacuzzi <b>·</b></span><span>Cold plunge <b>·</b></span><span>Basen zewnętrzny <b>·</b></span><span>Kuchnia regionalna <b>·</b></span><span>Hamaki wśród sosen <b>·</b></span><span>Żeglowanie <b>·</b></span>
+  </div>
+</div>
+
+<section id="pokoje">
+  <div class="rooms-head">
+    <div>
+      <p class="label reveal">Zakwaterowanie</p>
+      <h2 class="reveal d1">Pokoje i <em>apartamenty</em></h2>
+    </div>
+    <p class="reveal d2" style="color:var(--ink-dim);max-width:38ch;font-size:.9rem">Trzy kategorie — od przytulnych pokoi Classic po rodzinne apartamenty z własnym ogrodem.</p>
+  </div>
+  <div class="rooms">
+    <div class="room reveal">
+      <img src="https://thumbs.hotelsystems.pl/zaciszeturawa2/_thumb/1920x0x80/banery/Fotograf/032.jpg" alt="Pokój Classic">
+      <div class="ov"><p class="tag">Kategoria podstawowa · 17 pokoi</p><h3>Classic</h3>
+      <div class="meta"><span>20 m²</span><span>1–3 osoby</span></div><p class="go">Zarezerwuj →</p></div>
+    </div>
+    <div class="room reveal d1">
+      <img src="https://thumbs.hotelsystems.pl/zaciszeturawa2/_thumb/1920x0x80/banery/Fotograf/001.jpg" alt="Pokój Lux">
+      <div class="ov"><p class="tag">Wyższy standard · 6 pokoi</p><h3>Lux</h3>
+      <div class="meta"><span>25 m²</span><span>1–4 osoby</span></div><p class="go">Zarezerwuj →</p></div>
+    </div>
+    <div class="room reveal d2">
+      <img src="https://thumbs.hotelsystems.pl/zaciszeturawa2/_thumb/1920x0x80/banery/Fotograf/097.jpg" alt="Apartament w ogrodzie">
+      <div class="ov"><p class="tag">6 apartamentów w ogrodzie</p><h3>Grand Lux</h3>
+      <div class="meta"><span>38 m²</span><span>3–5 osób</span></div><p class="go">Zarezerwuj →</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wellness" id="wellness">
+  <div class="well-grid">
+    <div>
+      <p class="label reveal">Strefa wellness</p>
+      <h2 class="reveal d1">Ciepło, zimno<br>i <em>cisza</em></h2>
+      <div class="well-list reveal d2">
+        <div class="well-item" data-img="https://thumbs.hotelsystems.pl/zaciszeturawa2/_thumb/1920x0x80/banery/Fotograf/071.jpg" data-cap="Sauna fińska">
+          <div><div class="n">Sauna fińska</div><div class="i">Ogrzej się do rdzenia</div></div><span class="arrow">→</span>
+        </div>
+        <div class="well-item" data-img="https://thumbs.hotelsystems.pl/zaciszeturawa2/_thumb/1920x0x80/banery/Fotograf/072.jpg" data-cap="Cold plunge">
+          <div><div class="n">Cold plunge</div><div class="i">Balia z lodowatą wodą</div></div><span class="arrow">→</span>
+        </div>
+        <div class="well-item" data-img="https://thumbs.hotelsystems.pl/zaciszeturawa2/_thumb/1920x0x80/banery/Fotograf/062-v2_copy_1.jpg" data-cap="Jacuzzi">
+          <div><div class="n">Jacuzzi</div><div class="i">Masaż w ciepłej wodzie</div></div><span class="arrow">→</span>
+        </div>
+        <div class="well-item" data-img="https://thumbs.hotelsystems.pl/zaciszeturawa2/_thumb/1920x0x80/banery/Fotograf/066.jpg" data-cap="Grota solna">
+          <div><div class="n">Grota solna</div><div class="i">Mikroklimat soli morskiej</div></div><span class="arrow">→</span>
+        </div>
+        <div class="well-item" data-img="https://thumbs.hotelsystems.pl/zaciszeturawa2/_thumb/1920x0x80/banery/Basen/20180531_112438-2.jpg" data-cap="Basen zewnętrzny">
+          <div><div class="n">Basen zewnętrzny</div><div class="i">Sezonowy, z tarasem słonecznym</div></div><span class="arrow">→</span>
+        </div>
+        <div class="well-item" data-img="https://thumbs.hotelsystems.pl/zaciszeturawa2/_thumb/1920x0x80/banery/Fotograf/074.jpg" data-cap="Łóżko masujące">
+          <div><div class="n">Łóżko masujące</div><div class="i">Regeneracja po dniu nad jeziorem</div></div><span class="arrow">→</span>
+        </div>
+      </div>
+    </div>
+    <div class="well-photo reveal d2">
+      <img id="wellImg" src="https://thumbs.hotelsystems.pl/zaciszeturawa2/_thumb/1920x0x80/banery/Fotograf/071.jpg" alt="Wellness">
+      <p class="cap" id="wellCap">Sauna fińska</p>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="quote-bg" style="background-image:url('https://thumbs.hotelsystems.pl/zaciszeturawa2/_thumb/1920x0x80/banery/Natura/009.jpg')"></div>
+  <blockquote class="reveal">„Prawdziwy wypoczynek zaczyna się tam,<br>gdzie kończy się zasięg."</blockquote>
+  <p class="who reveal d1">Hotel Zacisze · od 2011</p>
+</section>
+
+<section class="gal-wrap" id="galeria">
+  <div class="gal-head">
+    <p class="label reveal">Galeria</p>
+    <h2 class="reveal d1">Klimat <em>miejsca</em></h2>
+  </div>
+  <div class="gal-track" id="galTrack">
+    <img src="https://thumbs.hotelsystems.pl/zaciszeturawa2/_thumb/1920x0x80/banery/Natura/008.jpg" alt="Okolica">
+    <img src="https://thumbs.hotelsystems.pl/zaciszeturawa2/_thumb/1920x0x80/banery/Fotograf/103_copy_1.jpg" alt="Hotel">
+    <img src="https://thumbs.hotelsystems.pl/zaciszeturawa2/_thumb/1920x0x80/banery/Fotograf/084-v2_copy_1.jpg" alt="Restauracja">
+    <img src="https://thumbs.hotelsystems.pl/zaciszeturawa2/_thumb/1920x0x80/banery/Fotograf/116.jpg" alt="Apartament">
+    <img src="https://thumbs.hotelsystems.pl/zaciszeturawa2/_thumb/1920x0x80/banery/Natura/014.jpg" alt="Jezioro">
+    <img src="https://thumbs.hotelsystems.pl/zaciszeturawa2/_thumb/1920x0x80/banery/Fotograf/078.jpg" alt="SPA">
+    <img src="https://thumbs.hotelsystems.pl/zaciszeturawa2/_thumb/1920x0x80/banery/Fotograf/104_copy_1.jpg" alt="Hotel">
+    <img src="https://thumbs.hotelsystems.pl/zaciszeturawa2/_thumb/1920x0x80/banery/Natura/017.jpg" alt="Las">
+  </div>
+  <p class="gal-note">— zdjęcia przesuwają się wraz ze scrollem —</p>
+</section>
+
+<section class="reviews">
+  <p class="label reveal" style="text-align:center">Opinie gości</p>
+  <h2 class="reveal d1" style="text-align:center">Słowa, które <em>wracają</em></h2>
+  <div class="rev-grid">
+    <div class="rev reveal"><p class="q">„Otoczenie, basen, cisza oraz lokalizacja. Już pierwszego wieczoru poczułem, że naprawdę odpoczywam."</p><p class="a">Ryszard · <span class="src">Booking.com</span></p></div>
+    <div class="rev reveal d1"><p class="q">„Świetne jedzenie, miła obsługa, dobre drinki. Grota solna i hamak nad jeziorem — wracamy co roku."</p><p class="a">Barbara · <span class="src">Google</span></p></div>
+    <div class="rev reveal d2"><p class="q">„Komfort, czystość, miły personel, piękna okolica. Dzieci zachwycone, my — ciszą i naturą."</p><p class="a">Genowefa · <span class="src">Facebook</span></p></div>
+  </div>
+  <div class="scores reveal d2">
+    <div class="score"><div class="v" data-count="8.3">0</div><div class="s">Booking.com / 10</div></div>
+    <div class="score"><div class="v" data-count="4.3">0</div><div class="s">Google / 5</div></div>
+    <div class="score"><div class="v" data-count="8.8">0</div><div class="s">Facebook / 10</div></div>
+  </div>
+</section>
+
+<section class="duo" id="konferencje">
+  <div class="duo-card reveal">
+    <img src="https://thumbs.hotelsystems.pl/zaciszeturawa2/_thumb/1920x0x80/banery/Fotograf/009.jpg" alt="Konferencje">
+    <p class="label">Dla firm</p>
+    <h2 style="font-size:clamp(1.8rem,3vw,2.8rem)">Konferencje<br>i <em>szkolenia</em></h2>
+    <p>Dwie klimatyzowane sale do 150 osób, sala bankietowa i 75 miejsc noclegowych — wszystko w jednym obiekcie, godzinę od autostrady A4.</p>
+    <a class="btn-ghost" href="#kontakt">Zapytaj o termin</a>
+  </div>
+  <div class="duo-card reveal d1">
+    <img src="https://thumbs.hotelsystems.pl/zaciszeturawa2/_thumb/1920x0x80/banery/Restauracja%20i%20wesela/005.jpg" alt="Vouchery">
+    <p class="label">Na prezent</p>
+    <h2 style="font-size:clamp(1.8rem,3vw,2.8rem)">Podaruj<br>chwilę <em>ciszy</em></h2>
+    <p>Voucher na pobyt, sesję w strefie wellness lub kolację — elektronicznie lub w eleganckiej wersji drukowanej.</p>
+    <a class="btn-ghost" href="#kontakt">Kup voucher</a>
+  </div>
+</section>
+
+<footer id="kontakt">
+  <div class="foot-grid">
+    <div>
+      <p class="foot-brand">ZACISZE</p>
+      <p style="margin-top:1rem;max-width:30ch">Hotel ★★★ wśród sosen, 150 m od Jeziora Turawskiego. Gościmy od 2011 roku.</p>
+    </div>
+    <div>
+      <h4>Hotel</h4>
+      <a href="#o-hotelu">O nas</a><a href="#pokoje">Pokoje</a><a href="#wellness">Wellness</a><a href="#galeria">Galeria</a>
+    </div>
+    <div>
+      <h4>Usługi</h4>
+      <a href="#konferencje">Konferencje</a><a href="#konferencje">Wesela i przyjęcia</a><a href="#konferencje">Vouchery</a><a href="#">Pakiety pobytowe</a>
+    </div>
+    <div>
+      <h4>Kontakt</h4>
+      <a href="tel:+48774029030">+48 77 402 90 30</a>
+      <p>ul. Biwakowa 2<br>46-045 Turawa k. Opola</p>
+      <a href="https://maps.app.goo.gl/Hs3CRxqsrkQqQV9s6">Google Maps →</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Hotel Zacisze Turawa</span>
+    <span>Polityka prywatności · Regulamin · Cookies</span>
+  </div>
+</footer>
+
+<script>
+// nav
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
+
+// reveals
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal:not(.vis)').forEach(el=>io.observe(el));
+
+// wellness hover swap
+const wi=document.getElementById('wellImg'),wc=document.getElementById('wellCap');
+document.querySelectorAll('.well-item').forEach(it=>{
+  it.addEventListener('mouseenter',()=>{wi.style.opacity=0;setTimeout(()=>{wi.src=it.dataset.img;wc.textContent=it.dataset.cap;wi.onload=()=>wi.style.opacity=1;},220)});
+});
+
+// gallery scroll-driven horizontal motion
+const track=document.getElementById('galTrack');
+addEventListener('scroll',()=>{
+  const r=track.getBoundingClientRect();
+  if(r.top<innerHeight&&r.bottom>0){
+    const p=(innerHeight-r.top)/(innerHeight+r.height);
+    const max=track.scrollWidth-innerWidth;
+    track.style.transform=`translateX(${-p*max*.85}px)`;
+  }
+},{passive:true});
+
+// counters
+const co=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;co.unobserve(e.target);
+  const el=e.target,end=parseFloat(el.dataset.count),t0=performance.now();
+  const step=t=>{const p=Math.min((t-t0)/1400,1);el.textContent=(end*(1-Math.pow(1-p,3))).toFixed(1);if(p<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+</script>
+</body>
+</html>
